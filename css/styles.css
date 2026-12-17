@@ -1,0 +1,27 @@
+body{margin:0}
+a{color:#1E3A5F}a:hover{color:#0F2238}
+.ti,.ci{position:absolute;opacity:0;pointer-events:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs label{cursor:pointer;padding:12px 24px;border-radius:999px;border:1px solid #4A6285;font-weight:600;color:#DCE4EE;transition:background .2s,color .2s}
+.tabs label:hover{border-color:#F2B544}
+#tab-m:checked~.tabs label[for=tab-m],#tab-r:checked~.tabs label[for=tab-r]{background:#F2B544;border-color:#F2B544;color:#1A1D21}
+#tab-m:focus-visible~.tabs label[for=tab-m],#tab-r:focus-visible~.tabs label[for=tab-r]{outline:2px solid #FFFFFF;outline-offset:2px}
+.panel{display:none}
+#tab-m:checked~.pm,#tab-r:checked~.pr{display:block}
+.car{position:relative;max-width:980px}
+.view{overflow:hidden;border-radius:16px;background:#0F1D2E}
+.track{display:flex;transition:transform .5s ease}
+.slide{flex:0 0 100%;display:flex;flex-direction:column}
+.frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0F1D2E}
+.blur{position:absolute;inset:-40px;background:var(--img) center/cover no-repeat;filter:blur(26px) brightness(.65) saturate(1.1)}
+.photo{position:absolute;inset:0;background:var(--img) center/contain no-repeat}
+.scap{padding:16px 24px;background:#0F1D2E;border-top:1px solid #243B58;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;color:#FFFFFF}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:#14263D;font-size:30px;line-height:44px;text-align:center;cursor:pointer;user-select:none}
+.arrow:hover{background:#F2B544}.arrow.l{left:16px}.arrow.rr{right:16px}
+.dots{display:flex;gap:10px;justify-content:center;padding-top:18px}
+.dots label{width:12px;height:12px;border-radius:50%;background:#4A6285;cursor:pointer}
+.car .ci:nth-of-type(1):checked~.dots label:nth-child(1),.car .ci:nth-of-type(2):checked~.dots label:nth-child(2),.car .ci:nth-of-type(3):checked~.dots label:nth-child(3){background:#F2B544;width:28px;border-radius:6px}
+.ci:nth-of-type(2):checked~.view .track{transform:translateX(-100%)}
+.ci:nth-of-type(3):checked~.view .track{transform:translateX(-200%)}
+@media(max-width:700px){.frame{aspect-ratio:4/3}.scap{font-size:16px;padding:12px 16px}.arrow{width:40px;height:40px;line-height:36px}}
+h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
